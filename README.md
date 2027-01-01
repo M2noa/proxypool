@@ -1,3 +1,5 @@
+temporary mirror of [M1noa/proxypool](https://github.com/M1noa/proxypool). github falsely suspended that account, so while i wait on a response this is the home.
+
 # [ProxyPool](https://proxies.minoa.cat)
 > THIS PROJECT WAS MADE PARTIALLY USING AGENTIC AI CODING TOOLS
 
