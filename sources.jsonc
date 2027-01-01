@@ -2651,8 +2651,8 @@
     {
       "name": "proxypool",
       "display": "proxypool (this repo)",
-      "home": "https://github.com/M1noa/proxypool",
-      "url": "https://raw.githubusercontent.com/M1noa/proxypool/output/proxies.json",
+      "home": "https://github.com/M2noa/proxypool",
+      "url": "https://raw.githubusercontent.com/M2noa/proxypool/output/proxies.json",
       "format": "json",
       "extract": {
         "ip": "ip",
