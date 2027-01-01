@@ -12,12 +12,12 @@ data refreshes hourly upstream. responses cached 300s (stale-while-revalidate 60
 
 ## repo and data
 
-- repo: https://github.com/M1noa/proxypool
+- repo: https://github.com/M2noa/proxypool
 - site + worker code lives on orphan branch `pages-cache`
 - proxy records: `output` branch, `proxies.json`
-  raw: https://raw.githubusercontent.com/M1noa/proxypool/output/proxies.json
+  raw: https://raw.githubusercontent.com/M2noa/proxypool/output/proxies.json
 - user agent records: `output` branch, `useragents.json`
-  raw: https://raw.githubusercontent.com/M1noa/proxypool/output/useragents.json
+  raw: https://raw.githubusercontent.com/M2noa/proxypool/output/useragents.json
 - prefer the edge api over raw github. use raw only for bulk/offline work.
 
 ## endpoints

@@ -3,7 +3,7 @@
 // 36 fires in 151h, 23% delivery. the workflow now offers twelve slots an hour
 // and gates them itself, so all this has to cover is github dropping every one.
 
-const REPO = "M1noa/proxypool";
+const REPO = "M2noa/proxypool";
 
 // the workflow's own cadence gate runs at 35 min. sitting well past it means a
 // healthy repo never reaches this path, and a dispatch only happens once about

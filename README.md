@@ -3,7 +3,7 @@
 > THIS PROJECT WAS MADE PARTIALLY USING AGENTIC AI CODING TOOLS
 
 fast filtered proxy lists, served from the edge. data comes from the
-[proxypool](https://github.com/M1noa/proxypool) `output` branch, refreshed
+[proxypool](https://github.com/M2noa/proxypool) `output` branch, refreshed
 hourly, cached at cloudflare for 30s.
 
 ## use it

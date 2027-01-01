@@ -1,6 +1,6 @@
 # PLAN — proxies.minoa.cat
 
-edge-cached proxy list api + url generator for [proxypool](https://github.com/M1noa/proxypool).
+edge-cached proxy list api + url generator for [proxypool](https://github.com/M2noa/proxypool).
 
 ## architecture
 
@@ -25,7 +25,7 @@ unknown paths    404.html for browsers, one plain-text line for scripts
 
 ## data
 
-upstream: `https://raw.githubusercontent.com/M1noa/proxypool/output/proxies.json`
+upstream: `https://raw.githubusercontent.com/M2noa/proxypool/output/proxies.json`
 (orphan `output` branch, force-pushed hourly by github actions).
 uas upstream: `.../output/useragents.json`, regenerated hourly by the
 proxypool `uagen` step from live browser version apis (chrome-for-testing,

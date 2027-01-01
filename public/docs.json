@@ -295,7 +295,7 @@
     "Cache-Control": "public, max-age=300, stale-while-revalidate=60",
     "X-UA-Count": "number of ua records returned"
   },
-  "source": "https://github.com/M1noa/proxypool",
+  "source": "https://github.com/M2noa/proxypool",
   "uas_endpoint": {
     "path": "/uas",
     "methods": [
