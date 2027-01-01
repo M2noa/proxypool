@@ -4,7 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>user agents — proxies.minoa.cat</title>
+    <script>
+      window.MINOA = {
+        accent: '255, 217, 142',
+        scheme: 'auto',
+        hue: 'auto',
+        hueAvoid: [[65, 200]],
+        font: false,
+        schemeTyping: true,
+        urlOverrides: true,
+        themeColor: true,
+        season: true,
+        storage: 'proxies'
+      };
+    </script>
+    <script>(function(){"use strict";var l=window.MINOA||{},i=document.documentElement,z=l.storage||"minoa",ne=z+"-last-hue",H=z+"-last-font";(function(){var e=Number(l.gl)||0;if(!(e<=0||typeof WebGL2RenderingContext>"u")&&!(window.matchMedia&&(window.matchMedia("(prefers-reduced-motion: reduce)").matches||window.matchMedia("(prefers-reduced-transparency: reduce)").matches||window.matchMedia("(forced-colors: active)").matches))&&!(navigator.connection&&navigator.connection.saveData))for(var r=window.MINOA_GL=window.MINOA_GL||[],a={alpha:!0,premultipliedAlpha:!0,antialias:!1,depth:!1,stencil:!1,preserveDrawingBuffer:!0,powerPreference:"low-power"},n=0;n<e&&r.length<e;n++)try{var o=document.createElement("canvas");o.getContext("webgl2",a)&&r.push(o)}catch{break}})();var ie=15,b=[{family:"Bricolage Grotesque",query:"Bricolage+Grotesque:opsz,wght@12..96,200..800",stack:"sans-serif",weight:1.3},{family:"Coral Pixels",query:"Coral+Pixels",stack:"sans-serif",weight:.12},{family:"DM Serif Display",query:"DM+Serif+Display",stack:"serif",weight:1.3},{family:"Fraunces",query:"Fraunces:opsz,wght@9..144,100..900",stack:"serif",weight:1.6},{family:"Geist",query:"Geist:wght@100..900",stack:"sans-serif",weight:.8},{family:"Jacquard 24",query:"Jacquard+24",stack:"sans-serif",weight:.12},{family:"Lexend Deca",query:"Lexend+Deca:wght@100..900",stack:"sans-serif",weight:.7},{family:"Libertinus Mono",query:"Libertinus+Mono",stack:"monospace",weight:.5},{family:"Manrope",query:"Manrope:wght@200..800",stack:"sans-serif",weight:.7},{family:"MuseoModerno",query:"MuseoModerno:wght@100..900",stack:"sans-serif",weight:1.2},{family:"Newsreader",query:"Newsreader:opsz,wght@6..72,200..800",stack:"serif",weight:1.5},{family:"Outfit",query:"Outfit:wght@100..900",stack:"sans-serif",weight:.8},{family:"Sora",query:"Sora:wght@100..800",stack:"sans-serif",weight:.8},{family:"Space Grotesk",query:"Space+Grotesk:wght@300..700",stack:"sans-serif",weight:1.1},{family:"Syne Mono",query:"Syne+Mono",stack:"monospace",weight:.35},{family:"Syne",query:"Syne:wght@400..800",stack:"sans-serif",weight:1.4},{family:"Xanh Mono",query:"Xanh+Mono",stack:"monospace",weight:1.3}],B={"sans-serif":'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',serif:'ui-serif, Georgia, "Times New Roman", serif',monospace:"ui-monospace, SFMono-Regular, Menlo, monospace"},be=1,we=.88,ke=[[65,200]],$=l.urlOverrides===!0||l.queryOverrides===!0,K=!1;function Pe(){if(l.hueAvoid===!1)return[];for(var t=Array.isArray(l.hueAvoid)?l.hueAvoid:ke,e=[],r=0;r<t.length;r++){var a=t[r];if(!(!Array.isArray(a)||a.length<2)){var n=Number(a[0]),o=Number(a[1]);!isFinite(n)||!isFinite(o)||e.push([(n%360+360)%360,(o%360+360)%360])}}return e}function oe(t,e){for(var r=0;r<e.length;r++){var a=e[r][0],n=e[r][1];if(a<=n?t>=a&&t<=n:t>=a||t<=n)return!0}return!1}function Se(t,e){var r,a;for(a=0;a<24;a++)if(r=Math.floor(Math.random()*360),!oe(r,e)){if(!isNaN(t)){var n=Math.abs(r-t);if(n>180&&(n=360-n),n<ie)continue}return r}var o=Math.floor(Math.random()*360);for(a=0;a<360;a++)if(r=(o+a)%360,!oe(r,e)){if(!isNaN(t)){var s=Math.abs(r-t);if(s>180&&(s=360-s),s<ie)continue}return r}return o}function w(t,e,r){t=(t%360+360)%360/360;var a=r<.5?r*(1+e):r+e-r*e,n=2*r-a;function o(s){return s<0&&(s+=1),s>1&&(s-=1),s<1/6?n+(a-n)*6*s:s<1/2?a:s<2/3?n+(a-n)*(2/3-s)*6:n}return[Math.round(o(t+1/3)*255),Math.round(o(t)*255),Math.round(o(t-1/3)*255)]}function se(t){if(t==null)return null;typeof t=="number"&&(t=String(t));var e=String(t).trim();if(e.charAt(0)==="#")return e=e.slice(1),e.length===3&&(e=e.charAt(0)+e.charAt(0)+e.charAt(1)+e.charAt(1)+e.charAt(2)+e.charAt(2)),/^[0-9a-f]{6}$/i.test(e)?[parseInt(e.slice(0,2),16),parseInt(e.slice(2,4),16),parseInt(e.slice(4,6),16)]:null;var r=e.split(/[,\s]+/).map(Number);return r.length!==3||r.some(function(a){return!isFinite(a)})?null:r.map(function(a){return Math.max(0,Math.min(255,Math.round(a)))})}function f(t){return t[0]+", "+t[1]+", "+t[2]}var x=z+"-scheme",R=window.matchMedia("(prefers-color-scheme: light)");function Me(){try{var t=localStorage.getItem(x);return t==="auto"?(localStorage.removeItem(x),null):t==="light"||t==="dark"?t===O("auto")?(localStorage.removeItem(x),null):t:null}catch{return null}}function O(t){return t==="auto"?R.matches?"light":"dark":t}var k=Me()||(l.scheme==="auto"||l.scheme==="light"?l.scheme:"dark");(function(){if($){var e=new URLSearchParams(location.search),r=e.get("scheme");if(r==="light"||r==="dark"||r==="auto"){k=r;return}e.get("light")==="true"?k="light":e.get("dark")==="true"&&(k="dark")}})();var p=O(k),G=p;function X(t){var e=p,r=t==="light"?"light":t==="dark"?"dark":"auto";r!=="auto"&&r===O("auto")&&(r="auto"),k=r,p=O(k);try{k==="auto"?localStorage.removeItem(x):localStorage.setItem(x,k)}catch{}p!==e&&(he(),p===G?A():de(G))}function A(){document.dispatchEvent(new CustomEvent("minoa:scheme",{detail:{mode:k,scheme:p,ink:q?{from:q[0],to:q[1]}:null}}))}var Y=560,ce=780,ue=560,q=null,le=0;if(l.schemeInkWindow&&l.schemeInkWindow.length===2){var fe=Number(l.schemeInkWindow[1]),j=Math.max(0,Number(l.schemeInkWindow[0])-Y),J=Math.max(j,fe-Y);q=[j,J],i.style.setProperty("--sweep-ink-from",j+"ms"),i.style.setProperty("--sweep-ink-to",J+"ms"),i.style.setProperty("--sweep-ink",J-j+"ms"),le=Math.max(ce+ue,fe+80)}var me=[.34,.932],L=!1,V=0,I=[],M=null,U=null;function C(t,e){var r=V,a=setTimeout(function(){I=I.filter(function(n){return n!==a}),r===V&&t()},e);I.push(a)}function he(){if(V++,I.forEach(clearTimeout),I=[],U){try{U()}catch{}U=null}M&&(M.remove(),M=null),L=!1,i.classList.remove("mn-scheme-snap","mn-scheme-ink")}function de(t){var e=window.matchMedia("(prefers-reduced-motion: reduce)").matches,r=window.matchMedia("(update: slow)").matches||i.hasAttribute("data-save-data");if(!L){var a=p;if(!K){T(a),A();return}if(e){T(a),A();return}if(typeof l.schemeTransition=="function"){Ae(l.schemeTransition,t,a,r);return}if(l.schemeTransition==="snap"||l.schemeTransition==="none"){T(a),A();return}if(l.schemeTransition==="fade"||r){Le(a);return}var n=document.createElement("div");n.className="mn-scheme-veil",n.setAttribute("aria-hidden","true"),document.body.appendChild(n);var o=getComputedStyle(i).getPropertyValue("--background").trim();n.style.setProperty("--veil-ground",o||"rgb("+f(W(t))+")");var s="rgb("+f(W(a))+")";L=!0,M=n,requestAnimationFrame(function(){requestAnimationFrame(function(){n.style.setProperty("--veil-ground",s),n.classList.add("is-grow")})}),C(function(){Q(a)},Y),C(function(){n.classList.add("is-fade"),C(function(){n.remove(),M===n&&(M=null),L=!1},ue)},ce),q&&C(function(){i.classList.remove("mn-scheme-ink")},le)}}function Ae(t,e,r,a){var n=!1;L=!0;function o(){n||(n=!0,L=!1,U=null,i.classList.remove("mn-scheme-snap","mn-scheme-ink"))}function s(){n||(V++,I=[],Q(r))}try{var c=t({from:e,to:r,root:i,slow:a,swap:function(){s()},finish:o});typeof c=="function"&&(n?c():U=c)}catch{o(),T(r),A()}}function Le(t){var e=document.createElement("div");e.className="mn-scheme-veil is-cross",e.setAttribute("aria-hidden","true"),e.style.setProperty("--veil-ground","rgb("+f(W(t))+")"),document.body.appendChild(e),L=!0,M=e,requestAnimationFrame(function(){requestAnimationFrame(function(){e.classList.add("is-grow")})}),C(function(){Q(t),i.classList.remove("mn-scheme-snap"),e.classList.add("is-fade"),C(function(){e.remove(),M===e&&(M=null),L=!1},240)},190)}function Q(t){i.classList.add(q?"mn-scheme-ink":"mn-scheme-snap"),T(t),A(),!q&&requestAnimationFrame(function(){requestAnimationFrame(function(){i.classList.remove("mn-scheme-snap")})})}function W(t,e){var r=e;if(r===void 0){var a=i.style.getPropertyValue("--mn-hue-rgb")||"255, 192, 203";r=ge(a.split(",").map(Number))}return t==="light"?w(r,me[0],me[1]):w(r,.58,.04)}function T(t){var e=t==="light"||t==="dark"?t:p;if(i.setAttribute("data-scheme",e),G=e,!!K){var r=e==="light",a=i.style.getPropertyValue("--mn-hue-rgb")||"255, 192, 203",n=a.split(",").map(Number),o=ge(n);if(r){var s=W("light",o),c=w(o,.18,.22),u=w(o,.22,.13),m=w(o,.16,.36),h=w(o,.18,.34);i.style.setProperty("--background","rgb("+f(s)+")"),i.style.setProperty("--text","rgba("+f(c)+", 0.92)"),i.style.setProperty("--text-muted","rgba("+f(m)+", 0.95)"),i.style.setProperty("--text-bright","rgb("+f(u)+")"),i.style.setProperty("--card-bg","rgba(255, 255, 255, 0.72)"),i.style.setProperty("--card-hover","rgba(255, 255, 255, 0.92)"),i.style.setProperty("--border","rgba("+f(h)+", 0.28)"),i.style.setProperty("--link-color","rgb("+f(c)+")"),i.style.setProperty("--link-hover","rgb("+f(u)+")"),i.style.setProperty("--notification-info-bg","rgba("+f(h)+", 0.12)");return}var y=w(o,.48,.7),d=w(o,.55,.78),P=W("dark",o),E=w(o,.36,.93),g=w(o,.38,.66);i.style.setProperty("--background","rgb("+f(P)+")"),i.style.setProperty("--text","rgb("+f(y)+")"),i.style.setProperty("--text-muted","rgb("+f(g)+")"),i.style.setProperty("--text-bright","rgb("+f(E)+")"),i.style.setProperty("--card-bg","rgba("+f(d)+", 0.10)"),i.style.setProperty("--card-hover","rgba("+f(d)+", 0.15)"),i.style.setProperty("--border","rgba("+f(d)+", 0.20)"),i.style.setProperty("--link-color","rgb("+f(y)+")"),i.style.setProperty("--link-hover","rgb("+f(w(o,.68,.6))+")"),i.style.setProperty("--notification-info-bg","rgba("+f(d)+", 0.14)")}}function ge(t){var e=t[0]/255,r=t[1]/255,a=t[2]/255,n=Math.max(e,r,a),o=Math.min(e,r,a),s=n-o;if(!s)return 0;var c;return n===e?c=(r-a)/s+(r<a?6:0):n===r?c=(a-e)/s+2:c=(e-r)/s+4,c*60}var Ee=24;function Ne(t){var e=t.toLowerCase().replace(/[^a-z]+$/,"");return e.endsWith("light")?"light":e.endsWith("dark")?"dark":null}if(l.schemeTyping===!0||l.schemeKey===!0){var _="",ye=0;document.addEventListener("keydown",function(t){var e=t.target,r=e&&(e.tagName==="INPUT"||e.tagName==="TEXTAREA"||e.isContentEditable);if(!(r||t.metaKey||t.ctrlKey||t.altKey)){var a=Date.now();if(a-ye>1500&&(_=""),ye=a,t.key.length===1){_=(_+t.key).slice(-Ee);var n=Ne(_);n&&(_="",X(n))}}})}function ve(){if(k==="auto"){var t=O("auto");t!==p?(p=t,he(),p===G?A():de(G)):A()}}R.addEventListener?R.addEventListener("change",ve):R.addListener&&R.addListener(ve),window.MNTheme={get mode(){return k},get scheme(){return p},set:X,repaint:T};function Z(t,e){var r=e;if(t&&typeof t=="object"&&t.length>=2){var a=Number(t[0]),n=Number(t[1]);a>=1&&a<=12&&n>=1&&n<=31&&(r=[a,n])}else if(typeof t=="string"){var o=t.match(/^(\d{1,2})[-/](\d{1,2})$/);if(o){var s=Number(o[1]),c=Number(o[2]);s>=1&&s<=12&&c>=1&&c<=31&&(r=[s,c])}}return r}function ee(t,e){var r=e&&typeof e=="object"?e:{};return{from:Z(r.from,t.from),to:Z(r.to,t.to),accent:typeof r.accent=="string"&&r.accent.trim()?r.accent.trim():t.accent,day:Z(r.accentDay,t.day)}}function te(t,e){if(!t.has(e))return null;var r=String(t.get(e)).toLowerCase();return r==="true"||r==="1"||r==="yes"||r==="on"?!0:r==="false"||r==="0"||r==="no"||r==="off"?!1:null}function qe(){var t=l.season;if(!t)return null;var e=typeof t=="object"?t:{},r=ee({from:[12,1],to:[12,25],accent:"#e95065",day:[12,25]},e.christmas),a=ee({from:[10,1],to:[10,31],accent:"#e6833f",day:[10,31]},e.halloween),n=ee({from:[3,17],to:[3,17],accent:"#50e96a",day:[3,17]},e.patrick),o=e.now?new Date(e.now):new Date;isNaN(o.getTime())&&(o=new Date);var s=(o.getMonth()+1)*100+o.getDate();function c(S){var re=S.from[0]*100+S.from[1],ae=S.to[0]*100+S.to[1];return re<=ae?s>=re&&s<=ae:s>=re||s<=ae}function u(S){return s===S.day[0]*100+S.day[1]}var m=new URLSearchParams(location.search),h=te(m,"christmas"),y=te(m,"webs"),d=te(m,"green"),P=h===null?c(r):h,E=y===null?c(a):y,g=d===null?c(n):d,N=null,v=null;return g&&(d===!0||u(n))?(N=n.accent,v="patrick"):P&&(h===!0||u(r))?(N=r.accent,v="christmas"):E&&(y===!0||u(a))&&(N=a.accent,v="halloween"),{christmas:P,halloween:E,patrick:g,accent:N,accentName:v}}var F=null;(function(){F=qe(),window.MNTheme&&(window.MNTheme.season=F);var e=se(F&&F.accent?F.accent:l.accent)||[255,217,142],r=f(e);i.style.setProperty("--mn-accent-rgb",r),i.style.setProperty("--gold-rgb",r),i.style.setProperty("--accent-rgb",r),i.style.setProperty("--hover-border","rgba("+r+", 0.5)"),i.style.setProperty("--button-bg","rgba("+r+", 0.12)"),i.style.setProperty("--button-hover","rgba("+r+", 0.22)"),i.style.setProperty("--button-shadow-soft","rgba("+r+", 0.14)"),i.style.setProperty("--button-shadow-strong","rgba("+r+", 0.25)");var a=$?new URLSearchParams(location.search):new URLSearchParams,n=a.get("theme"),o=a.get("hue"),s=n||l.theme||"auto",c=l.birthday===void 0?!1:l.birthday;if(c&&!n&&(!s||s==="auto")){var u=new Date;u.getMonth()+1===c.month&&u.getDate()===c.day&&(s=c.theme||"birthday")}if(s&&s!=="auto"){i.setAttribute("data-mn-theme",s),i.setAttribute("data-theme",s);return}var m=o!==null?o:l.hue;if(!(m==="none"||m===!1||m===void 0||m===null)){var h=null;if(typeof m=="number"||typeof m=="string"&&/^\d+(\.\d+)?$/.test(m))h=Number(m);else if(m&&m!=="auto"){var y=se(m);if(y){K=!0,i.setAttribute("data-theme","pastel"),pe(f(y));return}}if(h===null){var d=NaN;try{d=parseFloat(localStorage.getItem(ne))}catch{}h=Se(d,Pe());try{localStorage.setItem(ne,String(h))}catch{}}else h=(h%360+360)%360;i.setAttribute("data-hue",String(h)),i.setAttribute("data-theme","pastel"),K=!0,pe(f(w(h,be,we)))}})(),T(),(function(){function e(){for(var r=document.querySelectorAll("[data-theme-toggle]"),a=0;a<r.length;a++){var n=p==="light"?"dark":"light";r[a].textContent=n,r[a].setAttribute("aria-label","Switch to "+n+" theme"),r[a].setAttribute("title","Switch to "+n+" theme")}}document.addEventListener("minoa:scheme",e),document.addEventListener("click",function(r){var a=r.target&&r.target.closest?r.target.closest("[data-theme-toggle]"):null;a&&(X(p==="light"?"dark":"light"),e())}),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",e):e()})();function pe(t){var e=i.style;e.setProperty("--mn-hue-rgb",t),e.setProperty("--text","rgba("+t+", 0.85)"),e.setProperty("--text-muted","rgba("+t+", 0.72)"),e.setProperty("--text-bright","rgba("+t+", 0.95)"),e.setProperty("--card-bg","rgba("+t+", 0.10)"),e.setProperty("--card-hover","rgba("+t+", 0.15)"),e.setProperty("--border","rgba("+t+", 0.20)"),e.setProperty("--link-color","rgb("+t+")"),e.setProperty("--link-hover","rgba("+t+", 0.78)"),e.setProperty("--notification-info-bg","rgba("+t+", 0.14)")}(function(){function e(g){return String(g||"").toLowerCase().replace(/[^a-z0-9]/g,"")}function r(g){var N=0,v;for(v=0;v<b.length;v++)b[v].family!==g&&(N+=b[v].weight);if(N<=0)return b[0];var S=Math.random()*N;for(v=0;v<b.length;v++)if(b[v].family!==g&&(S-=b[v].weight,S<=0))return b[v];return b[0]}if($){var a=new URLSearchParams(location.search).get("font");if(a!==null&&a.trim()){a=a.trim();var n=/^\d+$/.test(a),o=n?b[Number(a)-1]:null;if(n&&!o)return;var s=b.filter(function(g){return e(g.family)===e(a)})[0];if(o||s){D(o||s);return}var c=a.replace(/\s+/g," ");D({family:c,query:c.replace(/\s+/g,"+"),stack:"sans-serif",forceRemote:!0});return}}var u=l.font;if(!(u===!1||u==="none"||u===void 0||u===null)){if(u==="rotate"){var m=null;try{m=localStorage.getItem(H)}catch{}var h=r(m);try{localStorage.setItem(H,h.family)}catch{}D(h);return}if(u==="random"){var y=null;try{y=localStorage.getItem(H)}catch{}var d=y&&b.filter(function(g){return g.family===y})[0];if(!d){d=r(null);try{localStorage.setItem(H,d.family)}catch{}}D(d);return}if(typeof u=="string"){var P=b.filter(function(g){return g.family===u})[0];if(P){D(P);return}var E=String(u).replace(/\s+/g," ");i.style.setProperty("--font-body",'"'+E+'", '+B["sans-serif"]),i.setAttribute("data-mn-font",E),i.setAttribute("data-font",E);return}typeof u=="object"&&u.family&&D(u)}})();function D(t){var e=B[t.stack]||B["sans-serif"];if(i.style.setProperty("--font-body",'"'+t.family+'", '+e),i.setAttribute("data-mn-font",t.family),i.setAttribute("data-font",t.family),!(!t.query||l.selfHosted&&!t.forceRemote)){var r=document.createElement("link");r.rel="stylesheet",r.href="https://fonts.googleapis.com/css2?family="+t.query+"&display=swap",r.media="print",r.onload=function(){r.media="all"},document.head.appendChild(r);var a=document.createElement("link");a.rel="preconnect",a.href="https://fonts.gstatic.com",a.crossOrigin="",document.head.appendChild(a)}}l.themeColor===!0&&(function(){var e=null;function r(){if(e&&e.isConnected)return e;var c=document.querySelectorAll('meta[name="theme-color"]');if(!c.length)return null;e=c[0];for(var u=1;u<c.length;u++)c[u].remove();return e.removeAttribute("media"),e}function a(){var c=getComputedStyle(i).getPropertyValue("--background").trim(),u=c.match(/rgba?\(([^)]+)\)/);if(!u)return c||null;var m=u[1].split(/[,\s/]+/).filter(Boolean).map(Number),h=m[0],y=m[1],d=m[2];return[h,y,d].every(Number.isFinite)?"#"+[h,y,d].map(function(P){return Math.max(0,Math.min(255,Math.round(P))).toString(16).padStart(2,"0")}).join(""):null}function n(){var c=r();if(c){var u=a();u&&c.setAttribute("content",u)}}n(),document.addEventListener("minoa:scheme",n),document.addEventListener("minoa:scheme",function(){setTimeout(n,900)}),document.readyState==="loading"&&document.addEventListener("DOMContentLoaded",n);var o=window.matchMedia("(prefers-color-scheme: light)"),s=function(){setTimeout(n,60)};o.addEventListener?o.addEventListener("change",s):o.addListener&&o.addListener(s)})(),l.saveData!==!1&&navigator.connection&&navigator.connection.saveData&&i.setAttribute("data-save-data",""),window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches&&i.setAttribute("data-mn-reduced-motion",""),i.classList.add("mn-js"),i.classList.add("js")})();
+</script>
+    <link rel="stylesheet" href="https://minoa.cat/assets/libraries/fonts.css">
+    <link rel="stylesheet" href="https://minoa.cat/assets/libraries/design.css">
+    <link rel="stylesheet" href="https://minoa.cat/assets/libraries/animations.css">
     <link rel="stylesheet" href="style.css">
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>">
     <meta name="description" content="realistic current user agent strings with usage share weights. txt, json, csv. updated hourly.">
     <meta name="author" content="M1noa">
@@ -20,9 +40,10 @@
     <link rel="canonical" href="https://proxies.minoa.cat/useragents.html">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script type="module" src="https://minoa.cat/assets/libraries/season.js"></script>
 </head>
 <body>
-    <div class="noise-bg"></div>
+    <div class="mn-grain" aria-hidden="true"></div>
     <div class="container">
         <header>
             <h1>user agents</h1>
@@ -33,12 +54,12 @@
         </header>
 
         <nav class="presets" aria-label="presets">
-            <a href="/uas" data-preset data-dim="all" data-format="json">all.json</a>
-            <a href="/ua-all.txt" data-preset data-dim="all" data-format="txt">all.txt</a>
-            <a href="/ua-chrome.txt" data-preset data-dim="browser" data-value="chrome" data-format="txt">chrome.txt</a>
-            <a href="/ua-firefox.txt" data-preset data-dim="browser" data-value="firefox" data-format="txt">firefox.txt</a>
-            <a href="/ua-safari.txt" data-preset data-dim="browser" data-value="safari" data-format="txt">safari.txt</a>
-            <a href="/ua-mobile.txt" data-preset data-dim="device" data-value="mobile" data-format="txt">mobile.txt</a>
+            <a class="mn-btn" href="/uas" data-preset data-dim="all" data-format="json">all.json</a>
+            <a class="mn-btn" href="/ua-all.txt" data-preset data-dim="all" data-format="txt">all.txt</a>
+            <a class="mn-btn" href="/ua-chrome.txt" data-preset data-dim="browser" data-value="chrome" data-format="txt">chrome.txt</a>
+            <a class="mn-btn" href="/ua-firefox.txt" data-preset data-dim="browser" data-value="firefox" data-format="txt">firefox.txt</a>
+            <a class="mn-btn" href="/ua-safari.txt" data-preset data-dim="browser" data-value="safari" data-format="txt">safari.txt</a>
+            <a class="mn-btn" href="/ua-mobile.txt" data-preset data-dim="device" data-value="mobile" data-format="txt">mobile.txt</a>
         </nav>
 
         <main>
@@ -49,23 +70,23 @@
                     <h2>browser</h2>
                     <div class="pills">
                         <input type="checkbox" id="b-chrome" name="browser" value="chrome">
-                        <label for="b-chrome">chrome</label>
+                        <label class="mn-btn" for="b-chrome">chrome</label>
                         <input type="checkbox" id="b-firefox" name="browser" value="firefox">
-                        <label for="b-firefox">firefox</label>
+                        <label class="mn-btn" for="b-firefox">firefox</label>
                         <input type="checkbox" id="b-safari" name="browser" value="safari">
-                        <label for="b-safari">safari</label>
+                        <label class="mn-btn" for="b-safari">safari</label>
                         <input type="checkbox" id="b-edge" name="browser" value="edge">
-                        <label for="b-edge">edge</label>
+                        <label class="mn-btn" for="b-edge">edge</label>
                         <input type="checkbox" id="b-opera" name="browser" value="opera">
-                        <label for="b-opera">opera</label>
+                        <label class="mn-btn" for="b-opera">opera</label>
                         <input type="checkbox" id="b-samsung" name="browser" value="samsung">
-                        <label for="b-samsung">samsung</label>
+                        <label class="mn-btn" for="b-samsung">samsung</label>
                         <input type="checkbox" id="b-vivaldi" name="browser" value="vivaldi">
-                        <label for="b-vivaldi">vivaldi</label>
+                        <label class="mn-btn" for="b-vivaldi">vivaldi</label>
                         <input type="checkbox" id="b-yandex" name="browser" value="yandex">
-                        <label for="b-yandex">yandex</label>
+                        <label class="mn-btn" for="b-yandex">yandex</label>
                         <input type="checkbox" id="b-ie" name="browser" value="ie">
-                        <label for="b-ie">ie</label>
+                        <label class="mn-btn" for="b-ie">ie</label>
                     </div>
                     <p class="hint">none = all. txt shows one bare user agent per line.</p>
                 </section>
@@ -74,13 +95,13 @@
                     <h2>format</h2>
                     <div class="pills">
                         <input type="radio" id="f-json" name="format" value="json" checked>
-                        <label for="f-json">json</label>
+                        <label class="mn-btn" for="f-json">json</label>
                         <input type="radio" id="f-txt" name="format" value="txt">
-                        <label for="f-txt">txt</label>
+                        <label class="mn-btn" for="f-txt">txt</label>
                         <input type="radio" id="f-csv" name="format" value="csv">
-                        <label for="f-csv">csv</label>
+                        <label class="mn-btn" for="f-csv">csv</label>
                         <input type="radio" id="f-jsonl" name="format" value="jsonl">
-                        <label for="f-jsonl">jsonl</label>
+                        <label class="mn-btn" for="f-jsonl">jsonl</label>
                     </div>
                 </section>
 
@@ -88,17 +109,17 @@
                     <h2>os</h2>
                     <div class="pills">
                         <input type="checkbox" id="o-win" name="os" value="windows">
-                        <label for="o-win">windows</label>
+                        <label class="mn-btn" for="o-win">windows</label>
                         <input type="checkbox" id="o-mac" name="os" value="macos">
-                        <label for="o-mac">macos</label>
+                        <label class="mn-btn" for="o-mac">macos</label>
                         <input type="checkbox" id="o-linux" name="os" value="linux">
-                        <label for="o-linux">linux</label>
+                        <label class="mn-btn" for="o-linux">linux</label>
                         <input type="checkbox" id="o-android" name="os" value="android">
-                        <label for="o-android">android</label>
+                        <label class="mn-btn" for="o-android">android</label>
                         <input type="checkbox" id="o-ios" name="os" value="ios">
-                        <label for="o-ios">ios</label>
+                        <label class="mn-btn" for="o-ios">ios</label>
                         <input type="checkbox" id="o-cros" name="os" value="chromeos">
-                        <label for="o-cros">chromeos</label>
+                        <label class="mn-btn" for="o-cros">chromeos</label>
                     </div>
                 </section>
 
@@ -106,11 +127,11 @@
                     <h2>device</h2>
                     <div class="pills">
                         <input type="checkbox" id="d-desktop" name="device" value="desktop">
-                        <label for="d-desktop">desktop</label>
+                        <label class="mn-btn" for="d-desktop">desktop</label>
                         <input type="checkbox" id="d-mobile" name="device" value="mobile">
-                        <label for="d-mobile">mobile</label>
+                        <label class="mn-btn" for="d-mobile">mobile</label>
                         <input type="checkbox" id="d-tablet" name="device" value="tablet">
-                        <label for="d-tablet">tablet</label>
+                        <label class="mn-btn" for="d-tablet">tablet</label>
                     </div>
                 </section>
 
@@ -118,7 +139,7 @@
                     <h2>sort &amp; limit</h2>
                     <div class="fields">
                         <label class="field">sort
-                            <select name="sort">
+                            <select class="mn-select" name="sort">
                                 <option value="share" selected>share</option>
                                 <option value="browser">browser</option>
                                 <option value="version">version</option>
@@ -128,17 +149,17 @@
                             </select>
                         </label>
                         <label class="field">order
-                            <select name="order">
+                            <select class="mn-select" name="order">
                                 <option value="" selected>auto</option>
                                 <option value="asc">asc</option>
                                 <option value="desc">desc</option>
                             </select>
                         </label>
                         <label class="field">limit (0 = all)
-                            <input type="number" name="limit" min="0" max="1000000" value="0">
+                            <input class="mn-input" type="number" name="limit" min="0" max="1000000" value="0">
                         </label>
                         <label class="field">browser major (comma-sep)
-                            <input type="text" name="version" placeholder="154, 155" autocapitalize="off" autocorrect="off" spellcheck="false">
+                            <input class="mn-input" type="text" name="version" placeholder="154, 155" autocapitalize="off" autocorrect="off" spellcheck="false">
                         </label>
                     </div>
                 </section>
@@ -147,10 +168,10 @@
                     <h2>share</h2>
                     <div class="fields">
                         <label class="field">min share (0-1)
-                            <input type="number" name="min_share" min="0" max="1" step="0.001" placeholder="0">
+                            <input class="mn-input" type="number" name="min_share" min="0" max="1" step="0.001" placeholder="0">
                         </label>
                         <label class="field">max share (0-1)
-                            <input type="number" name="max_share" min="0" max="1" step="0.001" placeholder="1">
+                            <input class="mn-input" type="number" name="max_share" min="0" max="1" step="0.001" placeholder="1">
                         </label>
                     </div>
                     <div class="live-stats" id="live-stats" hidden>
@@ -162,8 +183,8 @@
                 <div class="url-bar">
                     <div class="url-bar-inner">
                         <code id="url-preview" class="url-preview">https://proxies.minoa.cat/uas</code>
-                        <button type="button" id="copy-btn" class="action-btn">copy</button>
-                        <button type="submit" class="action-btn" id="open-btn">open</button>
+                        <button type="button" id="copy-btn" class="mn-btn">copy</button>
+                        <button type="submit" class="mn-btn" id="open-btn">open</button>
                     </div>
                     <noscript>
                         <p class="hint url-noscript">javascript is off, the form still works. <strong>open</strong> takes you straight to your list. base url: <code>https://proxies.minoa.cat/uas</code> · spec: <a href="/docs.json">/docs.json</a></p>
@@ -173,17 +194,17 @@
         </main>
 
         <footer>
-            <a href="https://github.com/M2noa/proxypool" class="footer-link" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/M2noa/proxypool" class="mn-btn" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
                 <span>GitHub</span>
             </a>
-            <a href="/docs.json" class="footer-link"><span>Docs</span></a>
-            <a href="/" class="footer-link"><span>Proxies</span></a>
+            <a href="/docs.json" class="mn-btn"><span>Docs</span></a>
+            <a href="/" class="mn-btn"><span>Proxies</span></a>
         </footer>
     </div>
 
     <div id="notification-container" aria-live="polite" aria-atomic="false"></div>
 
-    <script src="useragents.js"></script>
+    <script type="module" src="useragents.js"></script>
 </body>
 </html>

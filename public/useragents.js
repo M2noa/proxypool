@@ -1,88 +1,8 @@
-// agents page: live url builder + copy + random theme + live match stats.
+// agents page: live url builder + copy + live match stats.
 // mirrors script.js for the /uas api. the page works without any of this.
+import { copy } from 'https://minoa.cat/assets/libraries/design.js';
+
 document.addEventListener('DOMContentLoaded', () => {
-    // --- random theme (pink / white / pastel), same as the proxies page ---
-    function randomPastel() {
-        const hue = Math.floor(Math.random() * 360);
-        return `hsl(${hue}, ${30 + Math.floor(Math.random() * 40)}%, ${70 + Math.floor(Math.random() * 20)}%)`;
-    }
-
-    const theme = ['pink', 'white', 'pastel'][Math.floor(Math.random() * 3)];
-    if (theme === 'pastel') {
-        const tempDiv = document.createElement('div');
-        tempDiv.style.color = randomPastel();
-        document.body.appendChild(tempDiv);
-        const rgb = window.getComputedStyle(tempDiv).color.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
-        document.body.removeChild(tempDiv);
-        if (rgb) {
-            const [, r, g, b] = rgb;
-            const root = document.documentElement;
-            const set = (k, v) => root.style.setProperty(k, v);
-            set('--text', `rgba(${r}, ${g}, ${b}, 0.85)`);
-            set('--text-muted', `rgba(${r}, ${g}, ${b}, 0.5)`);
-            set('--text-bright', `rgba(${r}, ${g}, ${b}, 0.95)`);
-            set('--card-bg', `rgba(${r}, ${g}, ${b}, 0.1)`);
-            set('--card-hover', `rgba(${r}, ${g}, ${b}, 0.15)`);
-            set('--border', `rgba(${r}, ${g}, ${b}, 0.2)`);
-            set('--hover-border', `rgba(${r}, ${g}, ${b}, 0.4)`);
-            set('--button-bg', `rgba(${r}, ${g}, ${b}, 0.15)`);
-            set('--button-hover', `rgba(${r}, ${g}, ${b}, 0.25)`);
-            set('--button-shadow-soft', `rgba(${r}, ${g}, ${b}, 0.12)`);
-            set('--button-shadow-strong', `rgba(${r}, ${g}, ${b}, 0.18)`);
-            set('--link-color', `rgb(${r}, ${g}, ${b})`);
-            set('--link-hover', `rgba(${r}, ${g}, ${b}, 0.8)`);
-            set('--notification-info-bg', `rgba(${r}, ${g}, ${b}, 0.14)`);
-            document.documentElement.setAttribute('data-theme', 'pastel');
-        }
-    } else {
-        document.documentElement.setAttribute('data-theme', theme);
-    }
-
-    // --- notifications ---
-    const container = document.getElementById('notification-container');
-    const activeNotifications = new Map();
-
-    function hideNotification(key) {
-        const entry = activeNotifications.get(key);
-        if (!entry) return;
-        entry.element.classList.remove('is-refreshing');
-        entry.element.style.opacity = '0';
-        entry.element.style.transform = 'translateX(120%)';
-        clearTimeout(entry.hideTimeout);
-        clearTimeout(entry.refreshTimeout);
-        setTimeout(() => entry.element.remove(), 380);
-        activeNotifications.delete(key);
-    }
-
-    function notify(message, type = 'success') {
-        if (!container) return;
-        const key = `${type}:${message}`;
-        const existing = activeNotifications.get(key);
-        if (existing) {
-            existing.count += 1;
-            existing.countNode.textContent = `×${existing.count}`;
-            existing.element.classList.add('is-stacked', 'is-refreshing');
-            clearTimeout(existing.hideTimeout);
-            clearTimeout(existing.refreshTimeout);
-            existing.refreshTimeout = setTimeout(() => existing.element.classList.remove('is-refreshing'), 180);
-            existing.hideTimeout = setTimeout(() => hideNotification(key), 2600);
-            return;
-        }
-        const el = document.createElement('div');
-        el.className = `notification ${type}`;
-        const messageNode = document.createElement('span');
-        messageNode.className = 'notification__message';
-        messageNode.textContent = message;
-        const countNode = document.createElement('span');
-        countNode.className = 'notification__count';
-        countNode.textContent = '×1';
-        el.append(messageNode, countNode);
-        container.appendChild(el);
-        const entry = { element: el, count: 1, countNode, hideTimeout: null, refreshTimeout: null };
-        activeNotifications.set(key, entry);
-        entry.hideTimeout = setTimeout(() => hideNotification(key), 2600);
-    }
-
     // --- live stat badges (total agents, top browser/os, generated date) ---
     const badges = document.getElementById('badges');
     if (badges) {
@@ -277,21 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = buildUrl();
     });
 
-    copyBtn.addEventListener('click', async () => {
-        const url = buildUrl();
-        try {
-            await navigator.clipboard.writeText(url);
-        } catch {
-            const ta = document.createElement('textarea');
-            ta.value = url;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
-        }
-        copyBtn.classList.remove('copy-success');
-        void copyBtn.offsetWidth;
-        copyBtn.classList.add('copy-success');
-        notify('url copied to clipboard');
+    copyBtn.addEventListener('click', () => {
+        copy(buildUrl(), { element: copyBtn, message: 'url copied to clipboard' });
     });
 });
